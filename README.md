@@ -2,6 +2,19 @@
 
 A modern rewrite of VLC's web interface for phone, tablet and desktop.
 
+## Screenshots
+
+Light or dark follows your device's setting.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-dark.png">
+  <img src="docs/screenshots/desktop-light.png" alt="Desktop: player, files and queue side by side">
+</picture>
+
+| Playing | Queue | Files | Equalizer |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/phone-playing.png" width="200" alt="Phone: now playing"> | <img src="docs/screenshots/phone-queue.png" width="200" alt="Phone: queue"> | <img src="docs/screenshots/phone-files.png" width="200" alt="Phone: browsing files"> | <img src="docs/screenshots/phone-equalizer.png" width="200" alt="Phone: equalizer"> |
+
 
 
 ## 🔧 Installation Instructions (For Normies)
