@@ -17,9 +17,9 @@ Light or dark follows your device's setting.
 
 
 
-## Install as a plugin
+## Install 
 
-One file, no admin rights, and VLC's own files stay as they are. Needs VLC 3.
+Needs VLC 3.
 
 1. Download [`vlc-web-remote.lua`](https://github.com/36wish/vlc-web-mobile/releases/latest/download/vlc-web-remote.lua) from the latest release.
 2. Put it in VLC's extensions folder. Create the folder if it isn't there.
@@ -31,9 +31,6 @@ One file, no admin rights, and VLC's own files stay as they are. Needs VLC 3.
 5. Quit VLC, open it again, and go to `http://localhost:8080`. Leave the user name empty.
 
 To update, replace the file and press **Install** again. **Remove** deletes the web files and turns the web interface off.
-
-Tested with VLC 3.0.20 on Linux. Not yet tested on Windows or macOS.
-
 
 ## Use
 
