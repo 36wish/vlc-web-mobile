@@ -21,7 +21,7 @@ Light or dark follows your device's setting.
 
 One file, no admin rights, and VLC's own files stay as they are. Needs VLC 3.
 
-1. Download [`vlc-web-remote.lua`](dist/vlc-web-remote.lua) (use the download button on that page).
+1. Download [`vlc-web-remote.lua`](https://github.com/36wish/vlc-web-mobile/releases/latest/download/vlc-web-remote.lua) from the latest release.
 2. Put it in VLC's extensions folder. Create the folder if it isn't there.
    - **Windows:** `%APPDATA%\vlc\lua\extensions`
    - **macOS:** `~/Library/Application Support/org.videolan.vlc/lua/extensions`
@@ -86,6 +86,10 @@ With both devices on the same Wi-Fi, open `http://<computer's IP address>:8080` 
 | `plugin/` | The plugin's own code and its build script. |
 
 VLC reads the file list when it starts, so restart it after adding a file. It serves `index.html` only as `/`, so link to `./`.
+
+## Make a release
+
+On GitHub, open **Actions -> Release plugin -> Run workflow** and enter a version such as `v1.0.0`. It builds the plugin and adds the file to a new release. Pushing a tag such as `v1.0.0` does the same.
 
 ## Known VLC limits
 
