@@ -1,6 +1,6 @@
 # VLC web remote
 
-A rewrite of VLC's web interface (VLC 3.0): one installable app for phone, tablet and desktop.
+A modern rewrite of VLC's web interface for phone, tablet and desktop.
 
 
 
