@@ -1,0 +1,50 @@
+name: Release plugin
+
+# Start it from the Actions tab with a version, or push a tag such as v1.0.0.
+# Pull requests only check that the plugin builds.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, such as v1.0.0
+        required: true
+  push:
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 plugin/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vlc-web-remote
+          path: dist/vlc-web-remote.lua
+          if-no-files-found: error
+
+  release:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vlc-web-remote
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version || github.ref_name }}
+        run: |
+          if ! [[ "$VERSION" =~ ^v[0-9]+(\.[0-9]+)*$ ]]; then
+            echo "::error::The version must look like v1.0.0"
+            exit 1
+          fi
+          gh release create "$VERSION" vlc-web-remote.lua --target "$GITHUB_SHA" --title "$VERSION" --generate-notes

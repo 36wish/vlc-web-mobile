@@ -735,10 +735,25 @@ function renderEqualizer() {
     }
 }
 
-$('eqOn').onchange = () => {
+/*
+ * VLC drops the equalizer if no band gains are stored when it starts, yet still reports it as on.
+ * Gains can only be stored while it is on, so: switch on, store a gain it already has, switch off and on.
+ */
+const switchEqualizer = latestOnly(async (on) => {
+    hold('eq', 5000);
+    const sent = await send('enableeq', { val: on ? 1 : 0 });
+    for (let tries = 0; sent && on && tries < 10; tries += 1) {
+        await new Promise((done) => setTimeout(done, 150));
+        const eq = (await request('status.json').catch(() => null))?.equalizer;
+        if (!eq?.bands) continue;
+        await send('equalizer', { band: 0, val: byId(eq.bands)[0][1] });
+        await send('enableeq', { val: 0 });
+        await send('enableeq', { val: 1 });
+        break;
+    }
     hold('eq', 1500);
-    send('enableeq', { val: $('eqOn').checked ? 1 : 0 });
-};
+});
+$('eqOn').onchange = () => switchEqualizer($('eqOn').checked);
 $('eqReset').onclick = () => {
     $('preset').value = '0'; // Flat
     send('setpreset', { val: 0 });
