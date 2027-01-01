@@ -1,0 +1,220 @@
+<!--  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - >
+<  index.html: VLC media player web interface
+< - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - >
+<  Copyright (C) 2005-2014 VLC authors and VideoLAN
+<
+<  Authors: Brandon Brooks <bwbrooks -at- archmageinc -dot- com>
+<
+<  This program is free software; you can redistribute it and/or modify
+<  it under the terms of the GNU General Public License as published by
+<  the Free Software Foundation; either version 2 of the License, or
+<  (at your option) any later version.
+<
+<  This program is distributed in the hope that it will be useful,
+<  but WITHOUT ANY WARRANTY; without even the implied warranty of
+<  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+<  GNU General Public License for more details.
+<
+<  You should have received a copy of the GNU General Public License
+<  along with this program; if not, write to the Free Software
+<  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301, USA.
+< - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>VLC remote</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="referrer" content="no-referrer">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src http:; object-src 'none'; base-uri 'none'">
+	<meta name="color-scheme" content="light dark">
+	<meta name="theme-color" content="#f6f5f3" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="VLC">
+	<!-- VLC asks for a password, so the manifest has to be fetched with it -->
+	<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+	<link rel="icon" href="favicon.ico">
+	<link rel="apple-touch-icon" href="images/app-icon-180.png">
+	<link rel="stylesheet" href="css/app.css">
+	<script src="js/app.js" defer></script>
+	<script src="js/streams.js" defer></script>
+</head>
+<body data-view="playing" data-state="stopped">
+<svg hidden><symbol id="i-play" viewBox="0 0 24 24" class="fill"><path d="M8 5v14l11-7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24" class="fill"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol><symbol id="i-next" viewBox="0 0 24 24" class="fill"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></symbol><symbol id="i-prev" viewBox="0 0 24 24" class="fill"><path d="M6 6h2v12H6zM18 6v12l-8.5-6z"/></symbol><symbol id="i-stop" viewBox="0 0 24 24" class="fill"><path d="M6 6h12v12H6z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M7 2v4h4"/></symbol><symbol id="i-fwd" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M17 2v4h-4"/></symbol><symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5"/></symbol><symbol id="i-tracks" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 11h4M14 11h3M7 15h7"/></symbol><symbol id="i-tune" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 9-9M12 12l4-4M12 12h.01M19 16v6M16 19h6"/></symbol><symbol id="i-eq" viewBox="0 0 24 24"><path d="M6 4v6M6 14v6M12 4v2M12 10v10M18 4v9M18 17v3M4 12h4M10 8h4M16 15h4"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h10M17 13v6l4-3z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></symbol><symbol id="i-playing" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM10 8v5l4-2.5zM8 21h8"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 11l6-4v10l-6-4z"/></symbol><symbol id="i-audio" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol><symbol id="i-sub" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 15h10M7 11h4"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h4l9 10h5M3 17h4l3-3.4M13 10.4L16 7h5M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 6 6l1-1"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-screen" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4M10 8.5v5l4-2.5z"/></symbol><symbol id="i-cast" viewBox="0 0 24 24"><path d="M12 13v8M8 21h8M8.5 14.5a5 5 0 1 1 7 0M5.6 17.4a9 9 0 1 1 12.8 0M12 11h.01"/></symbol><symbol id="i-install" viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-cone" viewBox="0 0 24 24" class="fill"><path class="c1" d="M10.6 3h2.8l4.6 14H6z"/><path class="c2" d="M9.6 6h4.8l1 3H8.6zM7.6 12h8.8l1 3H6.6z"/><path class="c1" d="M4 17h16l1 4H3z"/></symbol></svg>
+
+<div id="offline" role="alert" hidden>Can’t reach VLC. Trying again…</div>
+
+<main>
+<section id="playing" aria-label="Now playing">
+	<div class="art"><svg class="i" aria-hidden="true"><use href="#i-cone"/></svg><img id="art" alt="" hidden>
+		<button type="button" class="float" id="install" hidden><svg class="i" aria-hidden="true"><use href="#i-install"/></svg>Install app</button>
+		<button type="button" class="float low" id="watch" hidden><svg class="i" aria-hidden="true"><use href="#i-screen"/></svg>Watch here</button>
+	</div>
+	<div class="controls">
+		<div class="meta"><h1 id="title">Nothing playing</h1><p id="subtitle">Pick something from Files to start.</p></div>
+		<div class="seek">
+			<input type="range" id="seek" min="0" max="0" step="1" value="0" aria-label="Position" disabled>
+			<div class="times"><span id="elapsed">0:00</span><span id="total">0:00</span></div>
+		</div>
+		<div class="transport">
+			<button type="button" class="icon" id="prev" aria-label="Previous"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button>
+			<button type="button" class="icon jump" id="back" aria-label="Back 10 seconds"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg><span>10</span></button>
+			<button type="button" class="icon" id="play" aria-label="Play"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+			<button type="button" class="icon jump" id="fwd" aria-label="Forward 10 seconds"><svg class="i" aria-hidden="true"><use href="#i-fwd"/></svg><span>10</span></button>
+			<button type="button" class="icon" id="next" aria-label="Next"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+		</div>
+		<div class="volume">
+			<button type="button" class="icon" id="mute" aria-label="Mute" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-vol"/></svg></button>
+			<input type="range" id="volume" min="0" max="125" step="1" value="0" aria-label="Volume">
+			<output id="volumeText" for="volume">0%</output>
+		</div>
+		<div class="tools">
+			<button type="button" data-open="tracks" data-needs-media><svg class="i" aria-hidden="true"><use href="#i-tracks"/></svg>Tracks</button>
+			<button type="button" data-open="playback" data-needs-media><svg class="i" aria-hidden="true"><use href="#i-tune"/></svg>Speed</button>
+			<button type="button" data-open="equalizer" data-needs-media><svg class="i" aria-hidden="true"><use href="#i-eq"/></svg>Equalizer</button>
+			<button type="button" id="fullscreen" aria-pressed="false" data-needs-media><svg class="i" aria-hidden="true"><use href="#i-full"/></svg>Full screen</button>
+			<button type="button" id="stop" data-needs-media><svg class="i" aria-hidden="true"><use href="#i-stop"/></svg>Stop</button>
+		</div>
+	</div>
+</section>
+
+<section id="queue" aria-labelledby="queueTitle">
+	<header>
+		<h2 id="queueTitle">Queue</h2>
+		<button type="button" class="icon toggle" id="shuffle" aria-label="Shuffle" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+		<button type="button" class="icon toggle" id="repeat" aria-label="Repeat: off"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span hidden>1</span></button>
+		<button type="button" class="text" id="edit" aria-pressed="false">Edit</button>
+	</header>
+	<div class="scroll">
+		<div id="editBar" hidden><button type="button" class="danger" data-open="clear">Remove everything</button></div>
+		<ul id="queueList" class="list"></ul>
+		<p id="queueEmpty" class="empty" hidden>The queue is empty. Add something from <a href="#files">Files</a>.</p>
+	</div>
+</section>
+
+<section id="files" aria-labelledby="filesTitle">
+	<header>
+		<button type="button" class="icon" id="up" aria-label="Up one folder"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg></button>
+		<h2 id="filesTitle">Files</h2>
+		<button type="button" class="icon" id="home" aria-label="Home folder"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></button>
+		<button type="button" class="icon" data-open="openUrl" aria-label="Open a web address"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg></button>
+	</header>
+	<nav id="crumbs" aria-label="Folder path"></nav>
+	<div class="scroll" id="filesScroll">
+		<div id="folderBar" hidden>
+			<button type="button" class="primary" id="playAll"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Play all</button>
+			<button type="button" id="addAll"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Add all</button>
+			<input type="search" id="filter" placeholder="Filter this folder" aria-label="Filter this folder" autocomplete="off">
+		</div>
+		<ul id="fileList" class="list"></ul>
+		<p id="filesEmpty" class="empty" hidden></p>
+	</div>
+</section>
+<section id="streams" aria-labelledby="streamsTitle">
+	<header>
+		<h2 id="streamsTitle">Streams</h2>
+		<button type="button" class="text" data-open="commands">Commands</button>
+		<a class="button text" href="vlm_export.html" download="vlc-streams.vlm">Export</a>
+		<button type="button" class="primary" id="newStream"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>New stream</button>
+	</header>
+	<div class="scroll">
+		<ul id="streamList" class="list"></ul>
+		<p id="streamsEmpty" class="empty">No streams yet. A stream sends a video from this computer to other devices, or saves it as a new file.</p>
+	</div>
+</section>
+</main>
+
+<div id="mini">
+	<a href="#playing" id="miniTitle">Nothing playing</a>
+	<button type="button" class="icon" id="miniPlay" aria-label="Play"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button>
+	<div class="bar" aria-hidden="true"><i id="miniBar"></i></div>
+</div>
+
+<nav id="tabs" aria-label="Main">
+	<a href="#playing"><svg class="i" aria-hidden="true"><use href="#i-playing"/></svg>Playing</a>
+	<a href="#queue"><svg class="i" aria-hidden="true"><use href="#i-queue"/></svg>Queue</a>
+	<a href="#files"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Files</a>
+	<a href="#streams"><svg class="i" aria-hidden="true"><use href="#i-cast"/></svg>Streams</a>
+</nav>
+
+<div id="toast" role="status"></div>
+
+<dialog id="tracks" class="sheet" closedby="any" aria-labelledby="tracksTitle">
+	<header><h2 id="tracksTitle">Tracks</h2><button type="button" class="icon" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+	<div class="body"><fieldset id="audioTracks"><legend>Audio</legend></fieldset><fieldset id="subtitleTracks"><legend>Subtitles</legend></fieldset><p class="hint">To load a subtitle file, tap it in Files while the video is playing.</p><label class="field" id="chapterField"><span class="label">Chapter</span><select id="chapter"></select></label><label class="field" id="titleField"><span class="label">Title</span><select id="discTitle"></select></label></div>
+</dialog>
+
+<dialog id="playback" class="sheet" closedby="any" aria-labelledby="playbackTitle">
+	<header><h2 id="playbackTitle">Speed and sync</h2><button type="button" class="icon" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+	<div class="body"><div class="field col"><span class="label">Speed</span><div class="chips" id="rates"><button type="button" data-rate="0.25" aria-pressed="false">0.25&times;</button><button type="button" data-rate="0.5" aria-pressed="false">0.5&times;</button><button type="button" data-rate="0.75" aria-pressed="false">0.75&times;</button><button type="button" data-rate="1" aria-pressed="false">1&times;</button><button type="button" data-rate="1.25" aria-pressed="false">1.25&times;</button><button type="button" data-rate="1.5" aria-pressed="false">1.5&times;</button><button type="button" data-rate="2" aria-pressed="false">2&times;</button><button type="button" data-rate="4" aria-pressed="false">4&times;</button></div></div><div class="field stepper" id="subdelay"><div><span class="label">Subtitle delay</span><small>Plus shows subtitles later</small></div>
+		<div class="row"><button type="button" data-step="-0.1" aria-label="Subtitle delay: 0.1 seconds less">&minus;</button><button type="button" class="value" data-step="0" aria-label="Reset subtitle delay">0 s</button><button type="button" data-step="0.1" aria-label="Subtitle delay: 0.1 seconds more">+</button></div></div><div class="field stepper" id="audiodelay"><div><span class="label">Audio delay</span><small>Plus plays sound later</small></div>
+		<div class="row"><button type="button" data-step="-0.1" aria-label="Audio delay: 0.1 seconds less">&minus;</button><button type="button" class="value" data-step="0" aria-label="Reset audio delay">0 s</button><button type="button" data-step="0.1" aria-label="Audio delay: 0.1 seconds more">+</button></div></div><label class="field"><span class="label">Picture shape</span><select id="aspect"><option value="default">Default</option><option value="16:9">16:9</option><option value="4:3">4:3</option><option value="16:10">16:10</option><option value="1:1">1:1</option><option value="5:4">5:4</option><option value="221:100">2.21:1</option><option value="235:100">2.35:1</option><option value="239:100">2.39:1</option></select></label></div>
+</dialog>
+
+<dialog id="equalizer" class="sheet" closedby="any" aria-labelledby="equalizerTitle">
+	<header><h2 id="equalizerTitle">Equalizer</h2><button type="button" class="icon" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+	<div class="body"><label class="field"><span class="label">Equalizer on</span><input type="checkbox" role="switch" id="eqOn"></label><div id="eqBody" hidden><label class="field"><span class="label">Preset</span><select id="preset"></select></label><div id="bands"></div><div class="actions"><button type="button" id="eqReset">Reset</button></div></div></div>
+</dialog>
+
+<dialog id="openUrl" class="sheet" closedby="any" aria-labelledby="openUrlTitle">
+	<header><h2 id="openUrlTitle">Open a web address</h2><button type="button" class="icon" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+	<div class="body"><form id="urlForm" method="dialog"><label for="url" class="label">Stream or video address</label><input type="url" id="url" required placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="actions"><button type="submit" value="in_enqueue">Add to queue</button><button type="submit" value="in_play" class="primary">Play now</button></div></form></div>
+</dialog>
+
+<dialog id="clear" class="sheet" closedby="any" aria-labelledby="clearTitle">
+	<header><h2 id="clearTitle">Remove everything?</h2><button type="button" class="icon" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+	<div class="body"><p>This empties the queue and stops playback. Your files are not deleted.</p><div class="actions"><button type="button" data-close>Keep queue</button><button type="button" class="danger" id="clearYes">Remove everything</button></div></div>
+</dialog>
+<dialog id="streamSheet" class="sheet" closedby="any" aria-labelledby="streamSheetTitle">
+	<header><h2 id="streamSheetTitle">New stream</h2><button type="button" class="icon" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+	<div class="body"><form id="streamForm" method="dialog">
+		<label class="field stack"><span class="label">Name</span><input type="text" name="name" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="living-room"></label>
+		<label class="field stack"><span class="label">What to stream</span><input type="text" name="input" value="" autocomplete="off" autocapitalize="off" spellcheck="false" required list="queueUris" placeholder="Address of a file or stream"></label>
+		<datalist id="queueUris"></datalist>
+		<div class="actions tight"><button type="button" id="useCurrent">What’s playing</button><button type="button" id="useScreen">This computer’s screen</button></div>
+		<label class="field"><span class="label">Send to</span><select name="method"><option value="http">Network (HTTP)</option><option value="rtp">Network (RTP)</option><option value="udp">Network (UDP)</option><option value="mmsh">Network (MMSH)</option><option value="file">A file on this computer</option></select></label>
+		<div data-for="net"><label class="field stack"><span class="label">Address</span><input type="text" name="address" value="0.0.0.0" autocomplete="off" autocapitalize="off" spellcheck="false" ></label><label class="field stack"><span class="label">Port</span><input type="text" name="port" value="8082" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric" pattern="[0-9]+"></label></div>
+		<div data-for="path"><label class="field stack"><span class="label">Path</span><input type="text" name="path" value="stream.ts" autocomplete="off" autocapitalize="off" spellcheck="false" ></label></div>
+		<div data-for="file"><label class="field stack"><span class="label">File name</span><input type="text" name="filename" value="" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="C:&#92;Videos&#92;copy.ts"></label></div>
+		<p class="hint">Anyone on your network can open a network stream. It does not ask for the password.</p>
+		<details><summary>Video</summary>
+			<label class="field"><span class="label">Codec</span><select name="vcodec"><option value="h264">H.264</option><option value="mp4v">MPEG-4</option><option value="mp2v">MPEG-2</option><option value="mp1v">MPEG-1</option><option value="h263">H.263</option><option value="DIV1">DIV1</option><option value="DIV2">DIV2</option><option value="DIV3">DIV3</option><option value="WMV1">WMV1</option><option value="WMV2">WMV2</option><option value="MJPG">Motion JPEG</option><option value="theo">Theora</option><option value="FLV1">Flash video</option></select></label>
+			<label class="field"><span class="label">Bitrate (kb/s)</span><select name="vb"><option value="8192">8192</option><option value="4096">4096</option><option value="3072" selected>3072</option><option value="2048">2048</option><option value="1024">1024</option><option value="768">768</option><option value="512">512</option><option value="256">256</option><option value="128">128</option><option value="64">64</option></select></label>
+			<label class="field"><span class="label">Frames per second</span><select name="fps"><option value="">Same as source</option><option value="24">24</option><option value="25">25</option><option value="30">30</option><option value="48">48</option><option value="50">50</option><option value="60">60</option><option value="100">100</option><option value="120">120</option></select></label>
+			<label class="field"><span class="label">Size</span><select name="scale"><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+			<label class="field"><span class="label">Deinterlace</span><input type="checkbox" role="switch" name="deinterlace"></label><label class="field"><span class="label">Burn in subtitles</span><input type="checkbox" role="switch" name="soverlay"></label>
+		</details>
+		<details><summary>Audio</summary>
+			<label class="field"><span class="label">Codec</span><select name="acodec"><option value="mp4a">AAC</option><option value="mp3">MP3</option><option value="mpga">MPEG audio</option><option value="mp2a">MP2</option><option value="a52">AC-3</option><option value="vorb">Vorbis</option><option value="flac">FLAC</option><option value="spx">Speex</option><option value="s16l">PCM 16-bit</option><option value="fl32">PCM float</option></select></label>
+			<label class="field"><span class="label">Bitrate (kb/s)</span><select name="ab"><option value="512">512</option><option value="384">384</option><option value="256">256</option><option value="192" selected>192</option><option value="128">128</option><option value="96">96</option><option value="64">64</option><option value="32">32</option></select></label>
+			<label class="field"><span class="label">Sample rate</span><select name="samplerate"><option value="96000">96 kHz</option><option value="48000">48 kHz</option><option value="44100" selected>44.1 kHz</option><option value="32000">32 kHz</option><option value="22050">22 kHz</option><option value="16000">16 kHz</option><option value="8000">8 kHz</option></select></label>
+			<label class="field"><span class="label">Channels</span><select name="channels"><option value="1">Mono</option><option value="2" selected>Stereo</option><option value="6">5.1</option></select></label>
+		</details>
+		<details><summary>Container</summary>
+			<label class="field"><span class="label">Format</span><select name="mux"><option value="ts">MPEG-TS</option><option value="ps">MPEG-PS</option><option value="mpeg1">MPEG-1</option><option value="ogg">Ogg</option><option value="asf">ASF</option><option value="mp4">MP4</option><option value="mov">MOV</option><option value="wav">WAV</option><option value="raw">Raw</option><option value="avformat{mux=flv}">FLV</option><option value="avformat{mux=matroska}">Matroska</option></select></label>
+		</details>
+		<div class="actions"><button type="submit" class="primary">Create and start</button></div>
+	</form></div>
+</dialog>
+
+<dialog id="commands" class="sheet" closedby="any" aria-labelledby="commandsTitle">
+	<header><h2 id="commandsTitle">Stream commands</h2><button type="button" class="icon" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+	<div class="body"><form id="commandForm"><label for="commandText" class="label">VLM commands, one per line</label><textarea id="commandText" rows="8" spellcheck="false" autocapitalize="off" placeholder="# Lines starting with # are skipped"></textarea><output id="commandResult"></output><div class="actions"><button type="submit" class="primary">Run</button></div></form></div>
+</dialog>
+
+<dialog id="viewer" class="sheet big" closedby="any" aria-labelledby="viewerTitle">
+	<header><h2 id="viewerTitle">Watch here</h2><button type="button" class="icon" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+	<div class="body"><video id="video" controls playsinline></video>
+		<p id="viewerNote" role="status"></p>
+		<div class="seek"><input type="range" id="viewerSeek" min="0" max="0" step="1" value="0" aria-label="Position"><div class="times"><span id="viewerNow">0:00</span><span id="viewerTotal">0:00</span></div></div>
+		<p class="hint">VLC on the computer is paused while you watch, and picks up from here when you close this.</p></div>
+</dialog>
+
+<dialog id="shortcuts" class="sheet" closedby="any" aria-labelledby="shortcutsTitle">
+	<header><h2 id="shortcutsTitle">Keyboard shortcuts</h2><button type="button" class="icon" data-close aria-label="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+	<div class="body"><dl><dt><kbd>Space</kbd></dt><dd>Play or pause</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Skip back or forward</dd><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Volume</dd><dt><kbd>P</kbd> <kbd>N</kbd></dt><dd>Previous or next</dd><dt><kbd>M</kbd></dt><dd>Mute</dd><dt><kbd>F</kbd></dt><dd>Full screen on the computer</dd><dt><kbd>?</kbd></dt><dd>Show this list</dd></dl></div>
+</dialog>
+</body>
+</html>

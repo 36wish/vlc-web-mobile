@@ -1,0 +1,41 @@
+<?vlc --[[
+<  tracks.json: VLC media player web interface
+<
+<  Lists the audio tracks, subtitle tracks, titles and chapters of the current
+<  input, with their display names and the selected one. status.json does not
+<  expose that. Used by mobile.html; select an entry with the audio_track,
+<  subtitle_track, title and chapter commands of status.json.
+<
+<  This program is free software; you can redistribute it and/or modify
+<  it under the terms of the GNU General Public License as published by
+<  the Free Software Foundation; either version 2 of the License, or
+<  (at your option) any later version.
+]] ?>
+<?vlc
+
+local httprequests = require "httprequests"
+
+local function choices(input, name)
+	local result = { selected = -1, items = {} }
+	local ok, values, texts = pcall(vlc.var.get_list, input, name)
+	if not ok or not values then return result end
+	for i, value in ipairs(values) do
+		result.items[i] = { id = value, name = tostring(texts and texts[i] or value) }
+	end
+	local got, selected = pcall(vlc.var.get, input, name)
+	if got and selected then result.selected = selected end
+	return result
+end
+
+local input = vlc.object.input()
+local tracks = {}
+if input then
+	tracks.audio = choices(input, "audio-es")
+	tracks.subtitle = choices(input, "spu-es")
+	tracks.title = choices(input, "title")
+	tracks.chapter = choices(input, "chapter")
+end
+
+httprequests.printTableAsJson(tracks)
+
+?>
