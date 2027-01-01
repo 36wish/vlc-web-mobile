@@ -17,7 +17,24 @@ Light or dark follows your device's setting.
 
 
 
-## 🔧 Installation Instructions (For Normies)
+## Install as a plugin
+
+One file, no admin rights, and VLC's own files stay as they are. Needs VLC 3.
+
+1. Download [`vlc-web-remote.lua`](dist/vlc-web-remote.lua) (use the download button on that page).
+2. Put it in VLC's extensions folder. Create the folder if it isn't there.
+   - **Windows:** `%APPDATA%\vlc\lua\extensions`
+   - **macOS:** `~/Library/Application Support/org.videolan.vlc/lua/extensions`
+   - **Linux:** `~/.local/share/vlc/lua/extensions`
+3. Open VLC and choose **View -> Web remote** (on Mac, **VLC -> Extensions -> Web remote**).
+4. Choose a password and press **Install**.
+5. Quit VLC, open it again, and go to `http://localhost:8080`. Leave the user name empty.
+
+To update, replace the file and press **Install** again. **Remove** deletes the web files and turns the web interface off.
+
+Tested with VLC 3.0.20 on Linux. Not yet tested on Windows or macOS.
+
+## 🔧 Installing by hand (For Normies)
 *Note: Make sure your VLC is closed and not running before replacing these files!*
 
 1. Find where your system's VLC is installed, and locate the `lua/http` folder.
@@ -65,6 +82,8 @@ With both devices on the same Wi-Fi, open `http://<computer's IP address>:8080` 
 | `requests/tracks.json` | Lists audio tracks, subtitles and chapters, and which are selected. |
 | `vlm_export.html` | Fixed: VLC's own version stops with an error. |
 | `mobile*.html`, `view.html`, `vlm.html` | Redirects for old bookmarks. |
+| `dist/vlc-web-remote.lua` | The plugin, with all the files above inside. After changing any of them, run `python3 plugin/build.py`. |
+| `plugin/` | The plugin's own code and its build script. |
 
 VLC reads the file list when it starts, so restart it after adding a file. It serves `index.html` only as `/`, so link to `./`.
 
