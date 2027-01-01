@@ -34,34 +34,10 @@ To update, replace the file and press **Install** again. **Remove** deletes the 
 
 Tested with VLC 3.0.20 on Linux. Not yet tested on Windows or macOS.
 
-## 🔧 Installing by hand (For Normies)
-*Note: Make sure your VLC is closed and not running before replacing these files!*
-
-1. Find where your system's VLC is installed, and locate the `lua/http` folder.
-   - **MacOS:** `/Applications/VLC.app/Contents/MacOS/share/lua/http/` (Right click VLC -> Show Package Contents to dig into it)
-   - **Windows:** `C:\Program Files\VideoLAN\VLC\lua\http`
-   - **Linux:** `/usr/share/vlc/lua/http/`
-2. **IMPORTANT**: Make a backup of the original `http` folder. Move or rename the exiting directory to `old_http`. 
-3. Download/clone this repository and copy all the files into the empty `http` directory! Let the `index.html` file exist at the root of `http/`.
-4. Open VLC Media Player.
-5. In the top toolbar navigate to **Tools -> Preferences** (or **VLC -> Preferences** on Mac).
-6. At the bottom left, under **Show settings**, click **"All"**.
-7. In the left panel, scroll down to **Interface -> Main interfaces** and check the box that says **"Web"**.
-8. Expand the **Main interfaces** section by clicking the tiny plus/arrow icon, click on **Lua**, and under "Lua HTTP", set a simple password (e.g., `vlc`).
-9. Close settings and restart VLC! If your computer asks, allow VLC on private networks.
-10. Open up your browser and enter `http://localhost:8080` to blast off into your brand new interface! (When prompted for a password, log in using the one you set in step 8!)
-
 
 ## Use
 
 With both devices on the same Wi-Fi, open `http://<computer's IP address>:8080` on the phone. Leave the user name empty and enter the password.
-
-## Try it without installing
-
-```powershell
-& "C:\Program Files (x86)\VideoLAN\VLC\vlc.exe" --extraintf http --http-src "$PWD" --http-password test
-```
-
 
 
 ## Desktop extras
@@ -96,8 +72,3 @@ On GitHub, open **Actions -> Release plugin -> Run workflow** and enter a versio
 - Cover art does not load when the artist or album name has accented or other non-English letters (seen on Windows).
 - The equalizer can only be changed while something is playing.
 - "Watch here" may not play on iPhone and iPad: Safari is strict about how video is served.
-
-
-## Thanks
-
-Installation instructions from [jvarn](https://github.com/jvarn/vlc-web-modern/tree/main)
